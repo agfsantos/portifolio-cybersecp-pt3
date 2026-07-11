@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEUNOME.Sec | Cybersecurity Portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --bg: #0d1117;
+            --panel: #161b22;
+            --border: #30363d;
+            --accent: #38bdf8;
+        }
+
+        body {
+            background: var(--bg);
+        }
+
+        .sidebar {
+            background: var(--panel);
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            transition: .3s;
+            transform: translateY(-3px);
+        }
+
+        .menu:hover {
+            background: #21262d;
+        }
+
+        .active {
+            background: rgba(56, 189, 248, .15);
+            border-left: 4px solid var(--accent);
+        }
+    </style>
+</head>
+<body class="text-gray-200">
+
+    <div class="flex">
+
+        <!-- ============================
+             MENU LATERAL
+        ============================= -->
+        <aside class="sidebar fixed left-0 top-0 h-screen w-72 border-r border-gray-800">
+            <div class="p-8">
+                <h1 class="text-3xl font-bold">
+                    SEUNOME<span class="text-sky-400">.Sec</span>
+                </h1>
+                <p class="text-gray-500 mt-2">
+                    Cybersecurity Portfolio
+                </p>
+            </div>
+
+            <nav class="px-5 space-y-2">
+                <a href="#inicio" class="active block p-3 rounded-lg">🏠 Dashboard</a>
+                <a href="#perfil" class="menu block p-3 rounded-lg">👤 Perfil Profissional</a>
+                <a href="#dominios" class="menu block p-3 rounded-lg">🛡️ Domínios dos Projetos</a>
+                <a href="#projetos" class="menu block p-3 rounded-lg">📂 Projetos Futuros</a>
+                <a href="#contato" class="menu block p-3 rounded-lg">📧 Contato</a>
+            </nav>
+
+            <div class="absolute bottom-10 left-8">
+                <a href="https://github.com" target="_blank" class="text-gray-400 hover:text-sky-400 block mb-2">GitHub</a>
+                <a href="https://linkedin.com" target="_blank" class="text-gray-400 hover:text-sky-400 block">LinkedIn</a>
+            </div>
+        </aside>
+
+        <!-- ============================
+             CONTEÚDO PRINCIPAL
+        ============================= -->
+        <main class="ml-72 w-full p-12">
+
+            <!-- APRESENTAÇÃO -->
+            <section id="inicio" class="pt-6">
+                <p class="text-sky-400 text-xl font-medium">Olá, eu sou</p>
+                <h1 class="text-6xl font-bold mt-4">SEU NOME</h1>
+                <h2 class="text-2xl text-gray-400 mt-5">Estudante de Cibersegurança</h2>
+                <p class="text-gray-400 text-lg mt-6 max-w-4xl leading-relaxed">
+                    IT suporte especialista focado no desenvolvimento de competências em Segurança da Informação e Cybersegurança.
+                </p>
+            </section>
+
+            <!-- PERFIL PROFISSIONAL -->
+            <section id="perfil" class="mt-20">
+                <div class="card rounded-xl p-8">
+                    <h2 class="text-3xl font-bold mb-8">Perfil Profissional</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <p class="text-gray-500 text-sm uppercase tracking-wider font-semibold">🎯 Área</p>
+                            <p class="text-xl mt-1 font-medium">Cybersecurity</p>
+                        </div>
+
+                        <div>
+                            <p class="text-gray-500 text-sm uppercase tracking-wider font-semibold">🛡️ Interesse</p>
+                            <p class="text-xl mt-1 font-medium">Segurança Operacional</p>
+                        </div>
+
+                        <div>
+                            <p class="text-gray-500 text-sm uppercase tracking-wider font-semibold">🗣️ Idiomas</p>
+                            <p class="text-xl mt-1 font-medium">Inglês / Francês / Português</p>
+                        </div>
+
+                        <div>
+                            <p class="text-gray-500 text-sm uppercase tracking-wider font-semibold">📜 Certificações</p>
+                            <p class="text-xl mt-1 font-medium">ITIL e ISFS ISO IEC 27001</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DOMÍNIOS DOS PROJETOS -->
+            <section id="dominios" class="mt-20">
+                <h2 class="text-4xl font-bold">Domínios dos Projetos em Cibersegurança</h2>
+                <p class="text-gray-400 mt-3">Áreas de estudo e desenvolvimento técnico</p>
+
+                <div class="grid md:grid-cols-2 gap-6 mt-10">
+                    <div class="card p-6 rounded-xl">
+                        <h3 class="text-xl font-bold text-sky-400 flex items-center gap-2">
+                            💻 Segurança de Aplicações
+                        </h3>
+                        <p class="text-gray-400 mt-3 text-sm leading-relaxed">
+                            Análise de vulnerabilidades em sistemas, práticas de código seguro e validação de regras de negócios contra falhas de segurança.
+                        </p>
+                    </div>
+
+                    <div class="card p-6 rounded-xl">
+                        <h3 class="text-xl font-bold text-sky-400 flex items-center gap-2">
+                            ⚔️ Testes de Segurança
+                        </h3>
+                        <p class="text-gray-400 mt-3 text-sm leading-relaxed">
+                            Execução de avaliações ofensivas estruturadas, varreduras de segurança e identificação proativa de brechas em sistemas e redes.
+                        </p>
+                    </div>
+
+                    <div class="card p-6 rounded-xl">
+                        <h3 class="text-xl font-bold text-sky-400 flex items-center gap-2">
+                            🌐 Segurança de Infraestrutura e Redes
+                        </h3>
+                        <p class="text-gray-400 mt-3 text-sm leading-relaxed">
+                            Arquitetura de perímetros seguros, segmentação de tráfego, firewalls e controle de acessos em redes e servidores locais.
+                        </p>
+                    </div>
+
+                    <div class="card p-6 rounded-xl">
+                        <h3 class="text-xl font-bold text-sky-400 flex items-center gap-2">
+                            ⚙️ Operações de Segurança
+                        </h3>
+                        <p class="text-gray-400 mt-3 text-sm leading-relaxed">
+                            Monitoramento contínuo de incidentes, triagem de alertas, endurecimento de sistemas (hardening) e manutenção preventiva.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROJETOS -->
+            <section id="projetos" class="mt-20">
+                <h2 class="text-4xl font-bold">Projetos Futuros</h2>
+                <p class="text-gray-400 mt-3">
+                    Os projetos práticos serão adicionados e documentados nesta sessão conforme forem desenvolvidos.
+                </p>
+                <div class="grid md:grid-cols-2 gap-4 mt-6">
+                    <div class="p-4 border border-dashed border-gray-700 rounded-lg text-gray-500">✔ Laboratório de Hardening Operacional (Em breve)</div>
+                    <div class="p-4 border border-dashed border-gray-700 rounded-lg text-gray-500">✔ Auditoria de Redes e Firewalls (Em breve)</div>
+                </div>
+            </section>
+
+            <!-- CONTATO -->
+            <section id="contato" class="mt-20 pb-20">
+                <h2 class="text-4xl font-bold">Contato</h2>
+                <p class="text-gray-400 mt-3">Sinta-se à vontade para se conectar comigo profissionalmente:</p>
+                <div class="mt-6 space-y-2">
+                    <p><strong>GitHub:</strong> <a href="https://github.com" target="_blank" class="text-sky-400 hover:underline">://github.com</a></p>
+                    <p><strong>LinkedIn:</strong> <a href="https://linkedin.com" target="_blank" class="text-sky-400 hover:underline">://linkedin.com</a></p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>

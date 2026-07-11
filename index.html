@@ -5,189 +5,317 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SEUNOME.Sec | Cybersecurity Portfolio</title>
     
-    <!-- Tailwind CSS -->
-    <script src="https://tailwindcss.com"></script>
-
     <style>
-        :root {
-            --bg: #0d1117;
-            --panel: #161b22;
-            --border: #30363d;
-            --accent: #38bdf8;
+        /* Estilos Base Estruturais Nativos (Independente de CDN) */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            background: var(--bg);
+            background-color: #0d1117;
+            color: #c9d1d9;
+            display: flex;
+            min-h: 100vh;
         }
 
+        /* Layout em colunas: Sidebar e Conteúdo */
+        .app-container {
+            display: flex;
+            width: 100%;
+        }
+
+        /* MENU LATERAL */
         .sidebar {
-            background: var(--panel);
+            width: 280px;
+            background-color: #161b22;
+            border-right: 1px solid #30363d;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 100;
         }
 
-        .card {
-            background: var(--panel);
-            border: 1px solid var(--border);
+        .sidebar-brand h1 {
+            font-size: 1.75rem;
+            color: #f0f6fc;
+            font-weight: 700;
         }
 
-        .card:hover {
-            border-color: var(--accent);
-            transition: .3s;
-            transform: translateY(-3px);
+        .sidebar-brand span {
+            color: #38bdf8;
         }
 
-        .menu:hover {
-            background: #21262d;
+        .sidebar-brand p {
+            color: #8b949e;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
         }
 
-        .active {
-            background: rgba(56, 189, 248, .15);
-            border-left: 4px solid var(--accent);
+        .nav-menu {
+            margin-top: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #8b949e;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .nav-link:hover {
+            background-color: #21262d;
+            color: #f0f6fc;
+        }
+
+        .nav-link.active {
+            background-color: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            border-left: 4px solid #38bdf8;
+            font-weight: 600;
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+
+        .sidebar-footer {
+            border-top: 1px solid #21262d;
+            padding-top: 1rem;
+        }
+
+        .sidebar-footer a {
+            display: block;
+            color: #8b949e;
+            text-decoration: none;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .sidebar-footer a:hover {
+            color: #38bdf8;
+        }
+
+        /* CONTEÚDO PRINCIPAL */
+        .main-content {
+            margin-left: 280px;
+            flex-1: 1;
+            padding: 3rem;
+            max-width: 1100px;
+            width: calc(100% - 280px);
+        }
+
+        section {
+            padding: 2.5rem 0;
+            border-bottom: 1px solid #21262d;
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+            padding-bottom: 8rem;
+        }
+
+        /* Tipografia do Painel */
+        .text-accent { color: #38bdf8; font-size: 1.25rem; font-weight: 500; }
+        .main-title { font-size: 3.5rem; color: #f0f6fc; margin-top: 0.5rem; font-weight: 800; }
+        .subtitle { font-size: 1.5rem; color: #8b949e; margin-top: 0.75rem; font-weight: 300; }
+        .desc-text { color: #8b949e; font-size: 1.1rem; line-height: 1.6; margin-top: 1.5rem; max-width: 800px; }
+        .section-title { font-size: 2rem; color: #f0f6fc; margin-bottom: 0.5rem; font-weight: 700; }
+        .section-subtitle { color: #8b949e; font-size: 1rem; margin-bottom: 2rem; }
+
+        /* CARDS */
+        .custom-card {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .custom-card:hover {
+            border-color: #38bdf8;
+            transform: translateY(-4px);
+        }
+
+        /* GRIDS DE LAYOUT */
+        .grid-profile {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .grid-domains {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .profile-item-title {
+            color: #8b949e;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 700;
+        }
+
+        .profile-item-value {
+            font-size: 1.25rem;
+            color: #f0f6fc;
+            margin-top: 0.25rem;
+            font-weight: 600;
+        }
+
+        .domain-title {
+            font-size: 1.25rem;
+            color: #38bdf8;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .domain-desc {
+            color: #8b949e;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-top: 0.75rem;
+        }
+
+        /* PROJETOS E CONTATO FUTUROS */
+        .future-project-list {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .future-box {
+            flex: 1;
+            padding: 1.25rem;
+            border: 1px dashed #30363d;
+            border-radius: 8px;
+            color: #58a6ff;
+            background-color: rgba(22, 27, 34, 0.4);
+            font-size: 0.95rem;
+        }
+
+        .contact-box {
+            margin-top: 1.5rem;
+            background-color: #161b22;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid #30363d;
+            display: inline-block;
+            min-width: 350px;
+        }
+
+        .contact-item {
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+        .contact-item:last-child { margin-bottom: 0; }
+        .contact-item strong { color: #8b949e; display: block; margin-bottom: 0.25rem; }
+        .contact-item a { color: #38bdf8; text-decoration: none; }
+        .contact-item a:hover { text-decoration: underline; }
+
+        /* Responsividade Básica se a tela for menor */
+        @media (max-width: 768px) {
+            .grid-profile, .grid-domains, .future-project-list { grid-template-columns: 1fr; flex-direction: column; }
         }
     </style>
 </head>
-<body class="text-gray-200">
+<body>
 
-    <div class="flex">
+    <div class="app-container">
 
         <!-- ============================
-             MENU LATERAL
+             MENU LATERAL (SIDEBAR)
         ============================= -->
-        <aside class="sidebar fixed left-0 top-0 h-screen w-72 border-r border-gray-800">
-            <div class="p-8">
-                <h1 class="text-3xl font-bold">
-                    SEUNOME<span class="text-sky-400">.Sec</span>
-                </h1>
-                <p class="text-gray-500 mt-2">
-                    Cybersecurity Portfolio
-                </p>
+        <aside class="sidebar">
+            <div>
+                <div class="sidebar-brand">
+                    <h1>SEUNOME<span>.Sec</span></h1>
+                    <p>Cybersecurity Portfolio</p>
+                </div>
+
+                <nav class="nav-menu">
+                    <a href="#inicio" class="nav-link active">🏠 Dashboard</a>
+                    <a href="#perfil" class="nav-link">👤 Perfil Profissional</a>
+                    <a href="#dominios" class="nav-link">🛡️ Domínios dos Projetos</a>
+                    <a href="#projetos" class="nav-link">📂 Projetos Futuros</a>
+                    <a href="#contato" class="nav-link">📧 Contato</a>
+                </nav>
             </div>
 
-            <nav class="px-5 space-y-2">
-                <a href="#inicio" class="active block p-3 rounded-lg">🏠 Dashboard</a>
-                <a href="#perfil" class="menu block p-3 rounded-lg">👤 Perfil Profissional</a>
-                <a href="#dominios" class="menu block p-3 rounded-lg">🛡️ Domínios dos Projetos</a>
-                <a href="#projetos" class="menu block p-3 rounded-lg">📂 Projetos Futuros</a>
-                <a href="#contato" class="menu block p-3 rounded-lg">📧 Contato</a>
-            </nav>
-
-            <div class="absolute bottom-10 left-8">
-                <a href="https://github.com" target="_blank" class="text-gray-400 hover:text-sky-400 block mb-2">GitHub</a>
-                <a href="https://linkedin.com" target="_blank" class="text-gray-400 hover:text-sky-400 block">LinkedIn</a>
+            <div class="sidebar-footer">
+                <a href="https://github.com" target="_blank">➔ GitHub</a>
+                <a href="https://linkedin.com" target="_blank">➔ LinkedIn</a>
             </div>
         </aside>
 
         <!-- ============================
              CONTEÚDO PRINCIPAL
         ============================= -->
-        <main class="ml-72 w-full p-12">
+        <main class="main-content">
 
             <!-- APRESENTAÇÃO -->
-            <section id="inicio" class="pt-6">
-                <p class="text-sky-400 text-xl font-medium">Olá, eu sou</p>
-                <h1 class="text-6xl font-bold mt-4">SEU NOME</h1>
-                <h2 class="text-2xl text-gray-400 mt-5">Estudante de Cibersegurança</h2>
-                <p class="text-gray-400 text-lg mt-6 max-w-4xl leading-relaxed">
+            <section id="inicio">
+                <p class="text-accent">Olá, eu sou</p>
+                <h1 class="main-title">SEU NOME</h1>
+                <h2 class="subtitle">Estudante de Cibersegurança</h2>
+                <p class="desc-text">
                     IT suporte especialista focado no desenvolvimento de competências em Segurança da Informação e Cybersegurança.
                 </p>
             </section>
 
             <!-- PERFIL PROFISSIONAL -->
-            <section id="perfil" class="mt-20">
-                <div class="card rounded-xl p-8">
-                    <h2 class="text-3xl font-bold mb-8">Perfil Profissional</h2>
+            <section id="perfil">
+                <div class="custom-card">
+                    <h2 class="section-title" style="margin-bottom: 2rem;">Perfil Profissional</h2>
                     
-                    <div class="grid md:grid-cols-2 gap-8">
+                    <div class="grid-profile">
                         <div>
-                            <p class="text-gray-500 text-sm uppercase tracking-wider font-semibold">🎯 Área</p>
-                            <p class="text-xl mt-1 font-medium">Cybersecurity</p>
+                            <p class="profile-item-title">🎯 Área</p>
+                            <p class="profile-item-value">Cybersecurity</p>
                         </div>
 
                         <div>
-                            <p class="text-gray-500 text-sm uppercase tracking-wider font-semibold">🛡️ Interesse</p>
-                            <p class="text-xl mt-1 font-medium">Segurança Operacional</p>
+                            <p class="profile-item-title">🛡️ Interesse</p>
+                            <p class="profile-item-value">Segurança Operacional</p>
                         </div>
 
                         <div>
-                            <p class="text-gray-500 text-sm uppercase tracking-wider font-semibold">🗣️ Idiomas</p>
-                            <p class="text-xl mt-1 font-medium">Inglês / Francês / Português</p>
+                            <p class="profile-item-title">🗣️ Idiomas</p>
+                            <p class="profile-item-value">Inglês / Francês / Português</p>
                         </div>
 
                         <div>
-                            <p class="text-gray-500 text-sm uppercase tracking-wider font-semibold">📜 Certificações</p>
-                            <p class="text-xl mt-1 font-medium">ITIL e ISFS ISO IEC 27001</p>
+                            <p class="profile-item-title">📜 Certificações</p>
+                            <p class="profile-item-value">ITIL e ISFS ISO IEC 27001</p>
                         </div>
                     </div>
                 </div>
             </section>
 
             <!-- DOMÍNIOS DOS PROJETOS -->
-            <section id="dominios" class="mt-20">
-                <h2 class="text-4xl font-bold">Domínios dos Projetos em Cibersegurança</h2>
-                <p class="text-gray-400 mt-3">Áreas de estudo e desenvolvimento técnico</p>
+            <section id="dominios">
+                <h2 class="section-title">Domínios dos Projetos em Cibersegurança</h2>
+                <p class="section-subtitle">Áreas de estudo e desenvolvimento técnico</p>
 
-                <div class="grid md:grid-cols-2 gap-6 mt-10">
-                    <div class="card p-6 rounded-xl">
-                        <h3 class="text-xl font-bold text-sky-400 flex items-center gap-2">
-                            💻 Segurança de Aplicações
-                        </h3>
-                        <p class="text-gray-400 mt-3 text-sm leading-relaxed">
-                            Análise de vulnerabilidades em sistemas, práticas de código seguro e validação de regras de negócios contra falhas de segurança.
-                        </p>
-                    </div>
-
-                    <div class="card p-6 rounded-xl">
-                        <h3 class="text-xl font-bold text-sky-400 flex items-center gap-2">
-                            ⚔️ Testes de Segurança
-                        </h3>
-                        <p class="text-gray-400 mt-3 text-sm leading-relaxed">
-                            Execução de avaliações ofensivas estruturadas, varreduras de segurança e identificação proativa de brechas em sistemas e redes.
-                        </p>
-                    </div>
-
-                    <div class="card p-6 rounded-xl">
-                        <h3 class="text-xl font-bold text-sky-400 flex items-center gap-2">
-                            🌐 Segurança de Infraestrutura e Redes
-                        </h3>
-                        <p class="text-gray-400 mt-3 text-sm leading-relaxed">
-                            Arquitetura de perímetros seguros, segmentação de tráfego, firewalls e controle de acessos em redes e servidores locais.
-                        </p>
-                    </div>
-
-                    <div class="card p-6 rounded-xl">
-                        <h3 class="text-xl font-bold text-sky-400 flex items-center gap-2">
-                            ⚙️ Operações de Segurança
-                        </h3>
-                        <p class="text-gray-400 mt-3 text-sm leading-relaxed">
-                            Monitoramento contínuo de incidentes, triagem de alertas, endurecimento de sistemas (hardening) e manutenção preventiva.
-                        </p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- PROJETOS -->
-            <section id="projetos" class="mt-20">
-                <h2 class="text-4xl font-bold">Projetos Futuros</h2>
-                <p class="text-gray-400 mt-3">
-                    Os projetos práticos serão adicionados e documentados nesta sessão conforme forem desenvolvidos.
-                </p>
-                <div class="grid md:grid-cols-2 gap-4 mt-6">
-                    <div class="p-4 border border-dashed border-gray-700 rounded-lg text-gray-500">✔ Laboratório de Hardening Operacional (Em breve)</div>
-                    <div class="p-4 border border-dashed border-gray-700 rounded-lg text-gray-500">✔ Auditoria de Redes e Firewalls (Em breve)</div>
-                </div>
-            </section>
-
-            <!-- CONTATO -->
-            <section id="contato" class="mt-20 pb-20">
-                <h2 class="text-4xl font-bold">Contato</h2>
-                <p class="text-gray-400 mt-3">Sinta-se à vontade para se conectar comigo profissionalmente:</p>
-                <div class="mt-6 space-y-2">
-                    <p><strong>GitHub:</strong> <a href="https://github.com" target="_blank" class="text-sky-400 hover:underline">://github.com</a></p>
-                    <p><strong>LinkedIn:</strong> <a href="https://linkedin.com" target="_blank" class="text-sky-400 hover:underline">://linkedin.com</a></p>
-                </div>
-            </section>
-
-        </main>
-    </div>
-
-</body>
-</html>
+                <div class="grid-domains">
+                    <!-- Card 1 -->
